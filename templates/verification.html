@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="verification-interface">
+    <div class="wallet-section">
+        <h1>Verification</h1>
+        <p>Verify and track your green bond investments</p>
+        <button onclick="connectWallet()" class="btn-primary">Connect Wallet</button>
+        <div id="walletStatus" class="wallet-status"></div>
+        <p id="contractAddress" style="display: none;">Connected to Contract: 0x1FC6E85941e203d268Fb4324d9Bb7CA7a6ECD269</p>
+    </div>
+
+    <div class="bond-verification">
+        <div class="bonds-summary glass-card">
+            <div class="total-bonds">
+                <h3>Total Green Bonds</h3>
+                <div class="counter" id="totalBondsCounter">0</div>
+                <p>Total Value: <span id="totalBondsValue">$0</span></p>
+            </div>
+            <div class="bonds-stats">
+                <div class="stat-item">
+                    <h4>Verified Bonds</h4>
+                    <div id="verifiedBondsCount">0</div>
+                </div>
+                <div class="stat-item">
+                    <h4>Pending Verification</h4>
+                    <div id="pendingBondsCount">0</div>
+                </div>
+            </div>
+            
+            <!-- Bond Distribution Chart -->
+            <div class="bond-distribution">
+                <h4>Bond Distribution by Sector</h4>
+                <div class="chart-container">
+                    <img id="bondDistributionChart" alt="Bond Distribution Chart" class="distribution-chart" />
+                </div>
+            </div>
+        </div>
+
+        <h2>Your Green Bond Portfolio</h2>
+        <div id="bondsList" class="bonds-list">
+            <!-- Bonds will be listed here -->
+        </div>
+
+        <div class="verification-tools">
+            <h3>Verification Tools</h3>
+            <div class="form-group">
+                <label for="bondId">Bond ID:</label>
+                <input type="number" id="bondId" min="1" placeholder="Enter bond ID">
+                <button onclick="verifyBond()" class="btn-primary">Verify Bond</button>
+            </div>
+            <div id="verificationResult" class="verification-result"></div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .bonds-summary {
+        padding: 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+    }
+
+    .total-bonds {
+        margin-bottom: 2rem;
+    }
+
+    .total-bonds .counter {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #4CAF50;
+        margin: 1rem 0;
+    }
+
+    .bonds-stats {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 1rem;
+    }
+
+    .stat-item {
+        padding: 1rem;
+    }
+
+    .stat-item h4 {
+        color: #888;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-item div {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #4CAF50;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/web3@1.5.2/dist/web3.min.js"></script>
+<script>
+async function updateBondStats() {
+    try {
+        const response = await fetch('/api/bond-stats');
+        const data = await response.json();
+        
+        document.getElementById('totalBondsCounter').textContent = data.totalBonds;
+        document.getElementById('totalBondsValue').textContent = `$${data.totalValue.toLocaleString()}`;
+        document.getElementById('verifiedBondsCount').textContent = data.verifiedBonds;
+        document.getElementById('pendingBondsCount').textContent = data.pendingBonds;
+    } catch (error) {
+        console.error('Error fetching bond stats:', error);
+    }
+}
+
+// Update stats when page loads and after any verification
+document.addEventListener('DOMContentLoaded', updateBondStats);
+
+// After verification success, update the stats
+const originalVerifyBond = window.verifyBond || function() {};
+window.verifyBond = async function() {
+    await originalVerifyBond();
+    updateBondStats();
+}
+</script>
+<script src="{{ url_for('static', filename='js/greenbond.js') }}"></script>
+<script src="{{ url_for('static', filename='js/verification.js') }}"></script>
+<script>
+let userBonds = [];
+
+async function loadUserBonds() {
+    if (!contract || !userAccount) {
+        document.getElementById('bondsList').innerHTML = '<p>Please connect your wallet to view your bonds.</p>';
+        return;
+    }
+
+    try {
+        const totalBonds = await contract.methods.totalBonds().call();
+        const bondPromises = [];
+
+        for (let i = 1; i <= totalBonds; i++) {
+            bondPromises.push(contract.methods.getBond(i).call());
+        }
+
+        const bonds = await Promise.all(bondPromises);
+        userBonds = bonds.filter(bond => bond.investor.toLowerCase() === userAccount.toLowerCase());
+
+        displayBonds(userBonds);
+    } catch (error) {
+        console.error('Error loading bonds:', error);
+        document.getElementById('bondsList').innerHTML = '<p class="error">Error loading bonds. Please try again.</p>';
+    }
+}
+
+function displayBonds(bonds) {
+    const bondsListElement = document.getElementById('bondsList');
+    if (bonds.length === 0) {
+        bondsListElement.innerHTML = '<p>No bonds found for this wallet.</p>';
+        return;
+    }
+
+    const bondsList = bonds.map(bond => `
+        <div class="bond-card">
+            <h4>Bond #${bond.id}</h4>
+            <div class="bond-details">
+                <p><strong>Project:</strong> ${bond.projectType}</p>
+                <p><strong>Amount:</strong> ${Web3.utils.fromWei(bond.amount, 'ether')} ETH</p>
+                <p><strong>Purchase Date:</strong> ${new Date(bond.timestamp * 1000).toLocaleDateString()}</p>
+                <a href="https://etherscan.io/address/${bond.investor}" target="_blank" class="verify-link">
+                    <i class="fas fa-external-link-alt"></i> View on Etherscan
+                </a>
+            </div>
+        </div>
+    `).join('');
+
+    bondsListElement.innerHTML = bondsList;
+}
+
+async function verifyBond() {
+    const bondId = document.getElementById('bondId').value;
+    if (!bondId) {
+        alert('Please enter a bond ID');
+        return;
+    }
+
+    try {
+        const bond = await contract.methods.getBond(bondId).call();
+        const resultElement = document.getElementById('verificationResult');
+        
+        resultElement.innerHTML = `
+            <div class="verification-card">
+                <h4>Bond Verification Result</h4>
+                <div class="verification-details">
+                    <p><strong>Bond ID:</strong> ${bond.id}</p>
+                    <p><strong>Project Type:</strong> ${bond.projectType}</p>
+                    <p><strong>Amount:</strong> ${Web3.utils.fromWei(bond.amount, 'ether')} ETH</p>
+                    <p><strong>Owner:</strong> ${bond.investor}</p>
+                    <p><strong>Issue Date:</strong> ${new Date(bond.timestamp * 1000).toLocaleDateString()}</p>
+                    <a href="https://etherscan.io/tx/${bond.transactionHash}" target="_blank" class="verify-link">
+                        <i class="fas fa-external-link-alt"></i> Verify on Blockchain
+                    </a>
+                </div>
+            </div>
+        `;
+    } catch (error) {
+        document.getElementById('verificationResult').innerHTML = `
+            <p class="error">Error: Bond not found or invalid ID</p>
+        `;
+    }
+}
+
+// Load bonds when wallet connects
+document.addEventListener('DOMContentLoaded', () => {
+    if (typeof ethereum !== 'undefined') {
+        ethereum.on('accountsChanged', (accounts) => {
+            if (accounts.length > 0) {
+                userAccount = accounts[0];
+                document.getElementById('walletAddress').innerText = 'Connected: ' + userAccount;
+                loadUserBonds();
+            } else {
+                document.getElementById('walletAddress').innerText = 'Wallet not connected';
+                document.getElementById('bondsList').innerHTML = '<p>Please connect your wallet to view your bonds.</p>';
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

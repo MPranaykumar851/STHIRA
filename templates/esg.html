@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">ESG Risk Ratings & Reports</h1>
+    
+    <section class="mb-5">
+        <h2 class="mb-3">🌟 Top Low ESG Risk Companies</h2>
+        <div class="table-responsive">
+            <table class="table table-dark table-striped custom-table">
+                <thead>
+                    <tr class="bg-primary text-white">
+                        <th>Rank</th>
+                        <th>Company</th>
+                        <th>ESG Risk Score</th>
+                        <th>Category</th>
+                        <th>Notes / Recognition</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>European Investment Bank (EIB)</td>
+                        <td>~4.5</td>
+                        <td><span class="badge bg-success">Negligible Risk</span></td>
+                        <td>#1 globally among ~16,000 entities in Sustainalytics database</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>INNIO Group</td>
+                        <td>~9.8</td>
+                        <td><span class="badge bg-success">Negligible Risk</span></td>
+                        <td>Top 1% worldwide in machinery & industrial machinery sector</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Microsoft Corp.</td>
+                        <td>10-15</td>
+                        <td><span class="badge bg-info">Low Risk</span></td>
+                        <td>Recognized for strong ESG management; appears in Sustainalytics Top‑Rated list</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>China Overseas Land & Investment (COLI)</td>
+                        <td>~13.7</td>
+                        <td><span class="badge bg-info">Low Risk</span></td>
+                        <td>Top 10% globally in real estate ESG Risk scores</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Mercer International</td>
+                        <td><20</td>
+                        <td><span class="badge bg-info">Low Risk</span></td>
+                        <td>Ranks in top 15% globally in its sector</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>RELX Group</td>
+                        <td><15</td>
+                        <td><span class="badge bg-info">Low Risk</span></td>
+                        <td>Listed in Sustainalytics Global Top‑Rated ESG companies</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Johnson Matthey</td>
+                        <td>~20.6</td>
+                        <td><span class="badge bg-warning">Low‑Medium Risk</span></td>
+                        <td>Strong ESG management; recognized in ESG leadership lists</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>General Mills</td>
+                        <td>18-19</td>
+                        <td><span class="badge bg-info">Low Risk</span></td>
+                        <td>Frequently included in Sustainalytics Top‑Rated Companies</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Atmos Energy</td>
+                        <td>17-18</td>
+                        <td><span class="badge bg-info">Low Risk</span></td>
+                        <td>Recognized in ESG leadership and sustainability indices</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Cardinal Health</td>
+                        <td>~19</td>
+                        <td><span class="badge bg-info">Low Risk</span></td>
+                        <td>Included in Sustainalytics Top‑Rated Global 50 Companies</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    
+    <section class="mb-5">
+        <h2 class="mb-3">📑 Latest ESG Reports</h2>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Infosys ESG Report 2024-25</h5>
+                        <p class="card-text">Latest ESG report from Infosys detailing their sustainability initiatives and achievements.</p>
+                        <a href="https://www.infosys.com/sustainability/documents/infosys-esg-report-2024-25.pdf" class="btn btn-primary" target="_blank">Download PDF</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Adani Green Energy ESG Report</h5>
+                        <p class="card-text">Comprehensive sustainability report from Adani Green Energy showcasing their ESG performance.</p>
+                        <a href="https://www.adanigreenenergy.com/-/media/Project/GreenEnergy/Sustainability/latest-report.pdf" class="btn btn-primary" target="_blank">Download PDF</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">ASA International ESG Report</h5>
+                        <p class="card-text">Detailed ESG report highlighting ASA International's commitment to sustainable practices.</p>
+                        <a href="https://www.asa-international.com/media/2379/esg-report.pdf" class="btn btn-primary" target="_blank">Download PDF</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <h2 class="mb-3">📊 ESG Risk Categories</h2>
+        <div class="card-group">
+            <div class="card border-success">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Negligible Risk</h5>
+                    <p class="card-text">Score: 0-10</p>
+                </div>
+            </div>
+            <div class="card border-info">
+                <div class="card-body">
+                    <h5 class="card-title text-info">Low Risk</h5>
+                    <p class="card-text">Score: 10-20</p>
+                </div>
+            </div>
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h5 class="card-title text-warning">Medium Risk</h5>
+                    <p class="card-text">Score: 20-30</p>
+                </div>
+            </div>
+            <div class="card border-danger">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">High Risk</h5>
+                    <p class="card-text">Score: 30-40</p>
+                </div>
+            </div>
+            <div class="card border-dark">
+                <div class="card-body">
+                    <h5 class="card-title text-dark">Severe Risk</h5>
+                    <p class="card-text">Score: 40+</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="mb-3">📑 Latest ESG Reports</h2>
+        <div class="row">
+            {% for report in reports %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ report.company }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ report.title }}</h6>
+                        <a href="{{ report.url }}" class="btn btn-primary mt-3" target="_blank">
+                            <i class="fas fa-file-pdf"></i> View Report
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<style>
+.table {
+    background-color: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.badge {
+    padding: 8px 12px;
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-group .card {
+    margin: 0 5px;
+}
+
+h1, h2 {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.custom-table {
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.custom-table thead tr {
+    background-color: #4169e1 !important;
+    color: #ffffff;
+    text-align: left;
+    font-weight: bold;
+}
+
+.custom-table th,
+.custom-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #2d2d2d;
+}
+
+.custom-table tbody tr {
+    border-bottom: 1px solid #2d2d2d;
+    transition: all 0.3s ease;
+}
+
+.custom-table tbody tr:nth-of-type(even) {
+    background-color: #222222;
+}
+
+.custom-table tbody tr:last-of-type {
+    border-bottom: 2px solid #4169e1;
+}
+
+.custom-table tbody tr:hover {
+    background-color: #2d2d2d;
+    transform: scale(1.01);
+}
+
+.badge {
+    padding: 8px 12px;
+    font-weight: 600;
+    border-radius: 20px;
+}
+
+.bg-success {
+    background-color: #28a745 !important;
+}
+
+.bg-info {
+    background-color: #17a2b8 !important;
+}
+
+.bg-warning {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+</style>
+{% endblock %}
+                {% for company in companies %}
+                <tr>
+                    <td>{{ company.rank }}</td>
+                    <td>{{ company.name }}</td>
+                    <td>{{ company.score }}</td>
+                    <td>{{ company.sector }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

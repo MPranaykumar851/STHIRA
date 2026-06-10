@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">ESG Investment Simulator</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Investment Strategy Simulator</h5>
+                    <p class="card-text">Simulate green investment strategies and track hypothetical impact based on real ESG data.</p>
+                    
+                    <form id="simulator-form">
+                        <div class="mb-3">
+                            <label for="investment-amount" class="form-label">Initial Investment Amount ($)</label>
+                            <input type="number" class="form-control" id="investment-amount" min="1000" step="1000" value="10000">
+                        </div>
+                        <div class="mb-3">
+                            <label for="risk-level" class="form-label">ESG Risk Tolerance</label>
+                            <select class="form-control" id="risk-level">
+                                <option value="negligible">Negligible Risk Only (0-10)</option>
+                                <option value="low">Low Risk (10-20)</option>
+                                <option value="medium">Medium Risk (20-30)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Simulate Investment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">ESG Report Analysis</h5>
+                    <p class="card-text">Review recent ESG reports to inform your investment decisions:</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <a href="https://www.infosys.com/sustainability/documents/infosys-esg-report-2024-25.pdf" target="_blank" class="text-decoration-none">
+                                📊 Infosys ESG Report Analysis
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="https://www.adanigreenenergy.com/-/media/Project/GreenEnergy/Sustainability/latest-report.pdf" target="_blank" class="text-decoration-none">
+                                📈 Adani Green Energy Report
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="https://www.asa-international.com/media/2379/esg-report.pdf" target="_blank" class="text-decoration-none">
+                                📋 ASA International ESG Insights
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Simulation Results</h5>
+                    <div id="simulation-results">
+                        <!-- Results will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/simulator.js') }}"></script>
+{% endblock %}

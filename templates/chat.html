@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header">
+        <h2>Green Bond AI Advisor</h2>
+        <p class="chat-subtitle">Ask me anything about green bonds, sustainable finance, and ESG investments</p>
+    </div>
+
+    <div id="chat-box" class="chat-messages">
+        <div class="bot-message">
+            <div class="message-content">
+                Hello! I'm your Green Bond AI Advisor. I can help you with:
+                <ul>
+                    <li>Green bond market analysis</li>
+                    <li>ESG investment strategies</li>
+                    <li>Sustainable finance trends</li>
+                    <li>Bond verification and compliance</li>
+                </ul>
+                How can I assist you today?
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-input-container">
+        <input id="user-input" type="text" placeholder="Ask about green bonds and sustainable finance..." >
+        <button onclick="sendMessage()" class="send-button">
+            <span>Send</span>
+        </button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endblock %}

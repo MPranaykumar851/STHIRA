@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    .stats-container {
+        background: rgba(17, 25, 40, 0.75);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-top: 2rem;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.125);
+    }
+    
+    .chart-container {
+        width: 80%;
+        max-width: 600px;
+        margin: 2rem auto;
+        position: relative;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    
+    .stat-card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1.5rem;
+        border-radius: 8px;
+        text-align: center;
+    }
+    
+    .stat-card h3 {
+        color: #2ecc71;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-card p {
+        color: #ffffff;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center py-5">
+        <h1 class="display-4 mb-3">Welcome to Sthira</h1>
+        <p class="lead mb-4">Empowering sustainable investments through green finance technology.</p>
+    </div>
+
+    <div class="stats-container">
+        <h2 class="text-center mb-4">Real-Time Green Finance Stocks</h2>
+        <p class="text-center text-muted mb-4">Market is bearish with average -1.57% decline.</p>
+        
+        <div class="stats-grid">
+            <div class="stat-card stock-card">
+                <h3 class="stock-symbol">TSLA</h3>
+                <p class="stock-price negative">$321.2</p>
+                <div class="stock-details">
+                    <p class="change negative">Change: -4.39 (-1.35%)</p>
+                    <p class="range">High: 326.25 | Low: 318.25</p>
+                    <p class="prev">Prev: 325.59</p>
+                </div>
+            </div>
+            <div class="stat-card stock-card">
+                <h3 class="stock-symbol">NEE</h3>
+                <p class="stock-price positive">$71.95</p>
+                <div class="stock-details">
+                    <p class="change positive">Change: +0.61 (0.86%)</p>
+                    <p class="range">High: 72.28 | Low: 71.05</p>
+                    <p class="prev">Prev: 71.34</p>
+                </div>
+            </div>
+            <div class="stat-card stock-card">
+                <h3 class="stock-symbol">ENPH</h3>
+                <p class="stock-price negative">$33.48</p>
+                <div class="stock-details">
+                    <p class="change negative">Change: -1.47 (-4.21%)</p>
+                    <p class="range">High: 34.915 | Low: 33.415</p>
+                    <p class="prev">Prev: 34.95</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .stock-card {
+            background: rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .stock-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stock-symbol {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .stock-price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+        
+        .stock-details {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .positive {
+            color: #23a75c !important;
+        }
+        
+        .negative {
+            color: #ff4444 !important;
+        }
+        
+        .range, .prev {
+            font-size: 0.8rem;
+            margin: 0.2rem 0;
+        }
+        
+        .text-muted {
+            color: rgba(255, 255, 255, 0.6) !important;
+        }
+    </style>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Sample data for green bonds distribution
+    const ctx = document.getElementById('greenBondsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: [
+                'Renewable Energy',
+                'Clean Transportation',
+                'Green Buildings',
+                'Water Management',
+                'Waste Management',
+                'Other Green Projects'
+            ],
+            datasets: [{
+                data: [35, 25, 20, 10, 5, 5],
+                backgroundColor: [
+                    '#2ecc71', // Green for Renewable Energy
+                    '#3498db', // Blue for Clean Transportation
+                    '#f1c40f', // Yellow for Green Buildings
+                    '#1abc9c', // Turquoise for Water Management
+                    '#e67e22', // Orange for Waste Management
+                    '#95a5a6'  // Grey for Other
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Global Green Bonds Investment Distribution',
+                    color: '#ffffff',
+                    font: {
+                        size: 16
+                    }
+                },
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#ffffff',
+                        padding: 20
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return `${context.label}: ${context.raw}%`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

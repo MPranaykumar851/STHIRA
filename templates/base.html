@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sthira - Sustainable Finance Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/aurora.css') }}">
+</head>
+<body>
+    <div class="aurora-bg"></div>
+    <nav class="navbar glass-card">
+        <div class="nav-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Sthira Logo" class="logo">
+        </div>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+            <a href="{{ url_for('markets') }}" class="nav-link">Markets</a>
+            <a href="{{ url_for('news') }}" class="nav-link">News</a>
+            <a href="{{ url_for('education') }}" class="nav-link">Education</a>
+            <a href="{{ url_for('esg') }}" class="nav-link">ESG</a>
+            <a href="{{ url_for('resources') }}" class="nav-link">Resources</a>
+            <a href="{{ url_for('verification') }}" class="nav-link">Verification</a>
+            <a href="{{ url_for('about') }}" class="nav-link">About</a>
+        </div>
+        <div class="nav-actions">
+            <button class="btn-primary connect-wallet" onclick="connectWallet()">Connect Wallet</button>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="glass-card footer">
+        <p class="main-text">&copy; 2025 Sthira. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add active state to current nav link
+        const currentPath = window.location.pathname;
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
